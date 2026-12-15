@@ -1,7 +1,7 @@
 from TokenType import TokenType
 import sys
-import Lox
-from Expr import Expr
+
+import Expr
 import Error
 
 
@@ -13,9 +13,10 @@ class Parser:
 
     def __init__(self,tokens):
         self.tokens=tokens
+        self.current=0
 
     def expression(self):
-        return self.equality(self)
+        return self.equality()
 
     def equality(self):
         expr = self.comparision()
@@ -79,6 +80,8 @@ class Parser:
             self.consume(TokenType.RIGHT_PAREN, "Expect ')' after expression.")
             return Expr.Grouping(expr)
 
+        raise self.error(self.peek(), "Expect expression.")
+
 
     
 
@@ -97,7 +100,7 @@ class Parser:
 
     def advance(self):
         if not self.isAtEnd(): 
-            current += 1
+            self.current += 1
         return self.previous()
 
     def isAtEnd(self):
@@ -130,13 +133,18 @@ class Parser:
                     return
             self.advance()
 
-        
+    def parse(self):
+        try:
+            return self.expression()
+        except ParseError:
+            return None
 
 
 
-class ParseError():
+class ParseError(Exception):
     pass
     
-    
+
+
 
         

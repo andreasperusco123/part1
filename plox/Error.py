@@ -15,10 +15,10 @@ def report(line, where, message):
     print(f"[line {line}] Error{where}: {message}", file=sys.stderr)
     had_error = True
 
-def tError(self, token, message):
+def tError(token, message):
     if token.type==TokenType.EOF:
-        self.report(token.line, " At end", message)
+        report(token.line, " At end", message)
     else:
-        self.report(token.line, f"at '{token.lexeme}' ", message)
+        report(token.line, f"at '{token.lexeme}' ", message)
 
 

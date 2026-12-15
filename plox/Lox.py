@@ -1,6 +1,8 @@
 import sys
 from Scanner import Scanner
 import Error
+from Parser import Parser
+from AstPrinter import AstPrinter
 
 
 
@@ -19,8 +21,15 @@ def run(source):
     scanner = Scanner(source)
     tokens = scanner.scanTokens()
 
-    for token in tokens:
-        print(token)
+    parser = Parser(tokens)
+    expression = parser.parse()
+
+    if Error.had_error:
+        return
+
+    print(AstPrinter().print(expression))
+
+    
     
 
 
