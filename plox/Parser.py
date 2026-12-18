@@ -115,7 +115,7 @@ class Parser:
     def consume(self, type, message):
         if self.check(type):
             return self.advance()
-        self.error(self.peek(), message)
+        raise self.error(self.peek(), message)
 
     def error(self, token, message):
         Error.tError(token, message)
