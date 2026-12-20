@@ -16,7 +16,20 @@ class Parser:
         self.current=0
 
     def expression(self):
-        return self.equality()
+        return self.comma()
+
+    def comma(self):
+        expr =  self.equality()
+        while self.match(TokenType.COMMA):
+            operator = self.previous()
+            right = self.equality()
+            expr = Expr.Binary(expr, operator, right)
+
+        return expr
+        
+
+
+
 
     def equality(self):
         expr = self.comparision()
