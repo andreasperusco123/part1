@@ -14,7 +14,8 @@ def main(args):
     defineAst(outputDir, "Expr", ["Binary   : self, left, operator, right", 
                                   "Grouping : self, Expression",
                                   "Literal  : self, value",
-                                  "Unary    : self, operator, right"])
+                                  "Unary    : self, operator, right",
+                                  "Ternary  : self, condition, ifTrue, ifFalse"])
 
 
 

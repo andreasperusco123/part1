@@ -26,8 +26,24 @@ class Parser:
             expr = Expr.Binary(expr, operator, right)
 
         return expr
-        
 
+    """
+        def unary(self):
+        if self.match(TokenType.BANG, TokenType.MINUS):
+            operator = self.previous()
+            right = self.unary()
+            return Expr.Unary(operator,right)
+
+        return self.primary()
+    
+    
+    """
+
+    def ternary(self):
+        if self.match(TokenType.COLON, TokenType.QUESTION):
+            condition=self.previous()
+            right= self.ternary()
+            return Expr.Ternary(condition, )
 
 
 

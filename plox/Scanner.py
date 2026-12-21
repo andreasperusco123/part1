@@ -69,6 +69,8 @@ class Scanner:
             case "-": self.addToken(TokenType.MINUS)
             case "+": self.addToken(TokenType.PLUS)
             case ";": self.addToken(TokenType.SEMICOLON)
+            case "?": self.addToken(TokenType.QUESTION)
+            case ":": self.addToken(TokenType.COLON)
             case "*": self.addToken(TokenType.STAR)
             case "!":
                 self.addToken(TokenType.BANG_EQUAL if self.match("=") else TokenType.BANG)

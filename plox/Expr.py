@@ -37,3 +37,13 @@ class Unary(Expr):
 		return visitor.visitUnaryExpr(self)
 
 
+class Ternary(Expr):
+	def __init__(self, condition, ifTrue, ifFalse):
+		self.condition=condition
+		self.ifTrue=ifTrue
+		self.ifFalse=ifFalse
+
+	def accept(self, visitor):
+		return visitor.visitTernaryExpr(self)
+
+
