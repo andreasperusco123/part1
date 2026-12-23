@@ -3,11 +3,12 @@ from Scanner import Scanner
 import Error
 from Parser import Parser
 from AstPrinter import AstPrinter
+from Interpreter import Interpreter
 
 
 
 
-
+interpreter = Interpreter()
 
 def runFile(path):
     with open(path, "r") as fo:
@@ -15,6 +16,9 @@ def runFile(path):
     run(source)
     if Error.had_error:
         sys.exit(65)
+    
+    if Error.hadRuntimeError:
+        sys.exit(70)
 
 
 def run(source):
@@ -27,7 +31,9 @@ def run(source):
     if Error.had_error:
         return
 
-    print(AstPrinter().print(expression))
+
+
+    interpreter.interpret(expression)
 
     
     
